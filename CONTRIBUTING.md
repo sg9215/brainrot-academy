@@ -1,54 +1,70 @@
-# Contributing to Trend Jester
+# Contributing
 
-Thanks for helping the jester stay current - ironically, by design, it
-needs almost no maintenance to stay current. Contributions still welcome.
+Thanks for wanting to make learning funnier. Keep the bar high: this
+repo's value is that everything in it actually works.
 
 ## Ground rules
 
-1. **Quality over quantity.** A smaller project that works, is tested and
-   is documented beats ten impressive-looking folders.
-2. **Evergreen by construction.** Never hardcode current memes into the
-   skill's core files. Trend data lives in run-time packs, never in
-   `references/`, `SKILL.md` or the engine. If your change only works
-   because "X is trending right now", it belongs in an example, clearly
-   date-stamped, or in nothing at all.
-3. **No new runtime dependencies.** The engine is stdlib-only, offline,
-   and Python 3.10+. It should stay that way.
+- **Zero runtime dependencies.** The engine is a single
+  standard-library-only Python file. If you need a package, the
+  answer is no.
+- **The engine never touches the network.** Web research is the
+  agent's job; the engine validates, grades, and guards.
+- **Determinism is a feature.** Grading, tiers, and freshness must
+  stay in code, not model judgment.
+- **Tests or it didn't happen.** Every behavior change ships with a
+  test that fails before the change and passes after.
 
-## What to contribute
+## What contributions look like
 
-- **Guard patterns** - additions to `guard_patterns.json` (block tier for
-  unambiguous content, review tier for judgment calls). Include a test
-  with a synthetic token, not live spicy content. False positives are
-  acceptable; false negatives are not.
-- **Format grammars** (`references/meme-formats.md`) - only structures
-  with multi-year staying power. If it died within a season, it is a
-  trend, not a grammar.
-- **Humor frameworks** (`references/humor-frameworks.md`) - comedy
-  structures that work with any fuel.
-- **Engine hardening** - new adversarial test cases, edge-case fixes,
-  clearer errors.
+### Guard patterns (`guard_patterns.json`)
 
-## Before you open a PR
+New `block` or `review` patterns need:
+
+1. A test proving the pattern fires on a representative string —
+   include an obfuscated variant (leetspeak, letter-spacing, or a
+   Cyrillic/Greek homoglyph) if the pattern targets a category that
+   gets obfuscated.
+2. A test proving clean text in the same register still passes (no
+   false positives on innocent phrasing — remember emoji sequences
+   and subject-matter terms like "fat tails" in statistics lessons).
+3. Regex hygiene: case-insensitive, leetspeak-tolerant where relevant,
+   no nested-quantifier or overlapping-alternation-with-repetition
+   shapes, ≤ 400 chars — the loader rejects all of these.
+
+### Engine changes (`brainrot.py`)
+
+- Add or change behavior → add tests under `tests/`.
+- New constants stay documented; new exit codes are forbidden unless
+  absolutely necessary (scripting depends on the current contract).
+- Run `python3 brainrot.py selfcheck` and the full suite before
+  opening a PR.
+
+### Protocol changes (`references/*.md`)
+
+The protocols are the pedagogy. Changes to the roast contract
+(`dark-mode.md`) in the permissive direction need a very good
+argument. Changes in the restrictive direction need a guard-pattern
+companion when the rule is mechanically expressible.
+
+### Docs and examples
+
+- `examples/make-examples.sh` must regenerate the committed examples
+  byte-for-byte (CI enforces this). If you change example source
+  data, regenerate and commit.
+- No invented statistics, stars, or benchmarks. Claims cite sources.
+
+## Development setup
 
 ```bash
-python3 -m py_compile trendjester.py
-python3 -m unittest discover -s tests -v
-python3 trendjester.py selfcheck
-bash examples/make-examples.sh && git diff --exit-code -- examples/
+git clone https://github.com/sg9215/brainrot-academy.git
+cd brainrot-academy
+python3 brainrot.py selfcheck
+python3 -m pytest tests/ -q
 ```
 
-All four must pass. The last one proves the committed example pack is
-real engine output - if your change alters compile output, regenerate the
-example pack in the same PR and pin a new `--now` only if the schema
-changed (schema changes need a version bump in `CHANGELOG.md`).
+## Pull requests
 
-## Commit style
-
-Meaningful messages, logically grouped changes, present tense ("add
-two-button grammar", not "update stuff").
-
-## License
-
-By contributing you agree your contribution is licensed under the
-project [MIT license](LICENSE).
+Small, single-purpose, well-described. A PR that touches the guard
+should say so loudly in the title. A PR that weakens a test to make
+it pass will be closed — fix the behavior instead.

@@ -1,233 +1,282 @@
-# Trend Jester 🃏📈
+# Brainrot Academy
 
-[![CI](https://github.com/sg9215/trend-jester/actions/workflows/ci.yml/badge.svg)](https://github.com/sg9215/trend-jester/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
-![Dependencies](https://img.shields.io/badge/dependencies-0-success)
-![Engine network](https://img.shields.io/badge/engine%20network-none-success)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+**Turn the doomscroll into a degree.**
 
-**Memes that never go stale - because the skill re-researches what is funny
-every time it runs.**
+An AI agent skill that teaches you any topic through the memes you were
+going to scroll anyway — then quizzes you and lovingly roasts every
+wrong answer before correcting it.
 
-Trend Jester turns an AI agent into a comedian with a research department.
-Instead of shipping a frozen meme library (dated the week it was
-committed), the skill ships a **protocol**: the agent searches the live web
-for what is trending *right now*, records structured "sightings", and an
-offline engine compiles them into a validated, freshness-scored **trend
-pack**. Jokes are then built by mapping that pack onto evergreen comedy
-frameworks and meme format grammars - and every output carries a
-provenance stamp with the pack's `as_of` date.
+You name the topic. The agent plans the season, asks whether you want
+the basics (QUICK BRAINROT) or the deep end (FULL LOCK-IN), optionally
+asks a couple of skippable questions, then teaches each session through
+**whatever is actually trending on TikTok/Instagram at that moment** —
+not a frozen meme pack from the week the repo was committed. Every
+session ends with an MCQ quiz, graded deterministically by a local
+engine. Wrong answers get roasted (dark humor, opt-out anytime) and
+then repaired with the correct answer and the reason. The score
+ceremony roasts you again, at a tier the engine assigns.
 
-> The committed demo pack (captured 2026-12-01), passing the full pipeline:
->
-> ```
-> $ python3 trendjester.py compile examples/sightings.jsonl -o /tmp/pack.json --pretty --now 2026-12-01T00:00:00+00:00
-> trendjester: compiled 6 trends (6 distinct names, 0 lines skipped) -> /tmp/pack.json
->
-> $ python3 -c "import json; [print(f\"{t['name']:38s} {t['status']:9s} {t['recency_score']}\") for t in json.load(open('/tmp/pack.json'))['trends']]"
-> Grr Mondays                            confirmed 100
-> Meme of the Month vote                 emerging  100
-> Remember November 2026 Is Coming       emerging  100
-> Trending TikTok sounds chart           emerging  100
-> 2026 will be my year                   emerging  95
-> December is loading                    emerging  95
->
-> $ python3 trendjester.py expiry examples/trend-pack.json --now 2026-12-01T00:00:00+00:00
-> {"status": "fresh", "age_days": 0.0, "as_of": "2026-12-01", "stale_after_days": 21}
-> ```
->
-> (The `--now` pin makes the transcript exactly reproducible; without it,
-> scores drift a hair as the day ages - which is the freshness system
-> doing its job. Try `expiry examples/trend-pack.json --now 2027-01-01`
-> to watch the pack report `stale` and exit 5.)
+```
+"teach me black holes" → 6-session season → session 1 taught through
+this week's actual trends → 7/10 on the quiz → roasted for the 3
+misses, corrected on each → "Certified Mid" → session 2?
+```
 
-## The problem
+## Why this exists
 
-Every existing agent-meme skill is a time capsule:
+Two observations collide:
 
-- Template libraries and "classic joke" packs that were funny the week
-  they were committed and cringe a month later.
-- Skills that depend on external meme-image APIs (availability, rate
-  limits, ToS, and someone else's uptime).
-- Humor with no safety layer at all - dark mode is either missing or a
-  liability.
+1. **People study badly.** The most common study behavior is
+   re-reading, which feels productive and is one of the worst
+   techniques measured. The testing effect — answering questions about
+   material — reliably beats re-reading and even concept mapping for
+   long-term retention (Roediger & Karpicke, 2006; Karpicke & Blunt,
+   2011), and practice testing is one of only two strategies rated
+   "high utility" in Dunlosky et al.'s landmark review of ten study
+   techniques (2013). Feedback after each question is what stops a
+   wrong answer from hardening into a false memory (Agarwal & Bain,
+   2019).
+2. **People scroll constantly, and meme formats are the language they
+   are fluent in.** Instructional-humor research finds that humor
+   *related to the material* increases retention, while unrelated or
+   cruel humor does not (see the 2025 review of five decades of
+   instructional-humor research by Zhou et al.). Memes are not the
+   sugar on the medicine — related humor is genuinely part of how the
+   medicine works.
 
-Internet comedy has a **half-life measured in days**. A skill that wants
-to be funny in December cannot rely on what was funny in June.
+So: get the material in through the format the learner already
+consumes for hours a day, and make the *feedback* — the highest-value
+learning moment — the funniest part. The roast exists so that being
+wrong is memorable. The repair exists so that what it's memorable
+*for* is the correct answer.
+
+(If "AI tutor roasts student" sounds familiar, it is: roast-tutor
+reels and AI-tutor-prank videos are themselves a running social-media
+format right now. This skill is that format with an actual curriculum
+behind it.)
 
 ## What makes it different
 
-| Static meme skills | Trend Jester |
-|---|---|
-| Frozen template list, stale on arrival | Zeitgeist Refresh Protocol: re-search the live web every run |
-| "Trust me, this is trending" | Sightings carry source URLs + capture dates; 2 independent hosts upgrade a trend to `confirmed` |
-| No concept of staleness | `expiry` command: fresh (<=7d) / aging (<=21d) / stale - a stale pack may never be presented as current |
-| Dark humor: YOLO | Two-tier `guard`: mechanical hard bans (block) + judgment-call topics (review), plus the punch-up rulebook |
-| Meme images bundled (copyright risk) | Text-only: references trends by name and links sources; ships no copyrighted images or audio |
-| Often needs an API key | Zero dependencies, zero credentials, engine never touches the network |
-
-Research grounding: existing approaches at time of design include
-[createa-meme-skill](https://github.com/RiskAverseTech/createa-meme-skill)
-(API-backed meme image generation),
-[awesome-meme](https://github.com/edwinjhlee/awesome-meme) (curated static
-packs), [meme-factory](https://github.com/softaworks/agent-toolkit/blob/main/skills/meme-factory/README.md)
-(memegen.link templates) and
-[punderstruck](https://github.com/alexgreensh/punderstruck) (pun theory).
-All are static generators or API clients; none refresh their trend
-knowledge at run time, track pack freshness, or gate dark humor. That gap
-is this skill.
+- **Evergreen by architecture, not by luck.** The skill ships a
+  *protocol*, not a meme library. Trend material is re-researched from
+  the live web at season time, compiled into a validated,
+  freshness-scored pack with an expiry gate. A Brainrot Academy
+  install in 2029 teaches through 2029 trends. The only frozen
+  content is evergreen format grammars ("expectation vs. reality")
+  that never expire.
+- **Grading is code, not vibes.** Quiz scores, roast tiers, and repair
+  lists are computed by a local, zero-dependency engine. The agent
+  writes the quiz; the engine grades it. Same quiz + same answers =
+  same score, every time — and the agent is forbidden from inventing
+  scores.
+- **The curriculum is a validated contract.** Depth mode is enforced
+  (basics: 1–3 sessions; in-depth: 4+, extensible), sessions must be
+  sequenced with prerequisites first, and every quiz question must map
+  to a session objective.
+- **Dark humor with a real safety model.** A two-tier guard (block /
+  review) plus a written roast contract: roast the *answer*, never the
+  identity; safe words honored instantly; a wellbeing override that
+  outranks every other rule; struggling learners get more teaching,
+  not more roasting.
+- **Offline and private by design.** The engine never touches the
+  network and needs no credentials. The transcript (score history) is
+  opt-in and stores no names, roasts, or URLs.
 
 ## Architecture
 
 ```
-        live web (agent's own search tool)            offline engine
-  ┌────────────────────────────────────────┐   ┌──────────────────────────┐
-  │  "biggest memes {Month} {Year}"        │   │ trendjester.py           │
-  │  "TikTok trends this week"             ───▶│  compile  → trend pack   │
-  │  sightings.jsonl (structured data)     │   │  expiry   → fresh?      │
-  └────────────────────────────────────────┘   │  guard    → safe?       │
-                                               └───────────┬──────────────┘
-   references/ (evergreen comedy theory)                   │
-   ├── trend-protocol.md   search + honesty rules           ▼
-   ├── humor-frameworks.md 8 comedic structures        funny, dated,
-   ├── meme-formats.md     10 format grammars      provenance-stamped
-   └── dark-mode.md        consent + punch-up     output
+            the agent (has web search, has humor)      the engine (brainrot.py)
+           ┌────────────────────────────────┐        ┌──────────────────────────┐
+ learner   │ intake: topic, depth, questions│        │ plan      validate the   │
+ ────────► │ searches live web for trends   │──────► │           curriculum     │
+           │ records sightings JSONL        │        │ compile   sightings →    │
+           │ writes plan / quiz / answers   │        │           trend pack     │
+           │ teaches through the pack       │        │ expiry    fresh/aging/   │
+           │ composes roasts + repairs      │        │           stale          │
+           │ runs everything through guard  │◄────── │ quiz      grade + tier   │
+           └────────────────────────────────┘        │ guard     block/review   │
+                                                     │ record/   transcript     │
+                                                     │ report    summary        │
+                                                     └──────────────────────────┘
 ```
 
-The engine (Python 3.10+, stdlib only) is deliberately dumb and safe: it
-validates, scrubs, scores and checks. All intelligence about *what* to
-search lives in the protocol doc; all judgment about *what* is funny
-lives in the frameworks; all judgment about *what* is acceptable lives in
-the dark-mode rulebook plus the agent.
+The split is the security model: everything from the open web arrives
+as inert, validated, scrubbed data; everything deterministic (scores,
+tiers, freshness, verdicts) is computed offline in code; the agent's
+creative output (lessons, roasts, quizzes) is validated by schema
+before use and guard-checked before the learner sees it.
 
-## Installation
+| File | Role |
+|---|---|
+| `brainrot.py` | The engine: plan/quiz validation, deterministic grading, tier assignment, trend pack compiler, expiry gate, dark-mode guard, transcript. Zero dependencies, Python 3.10+, never touches the network |
+| `SKILL.md` | The agent-facing entry point: trigger conditions + master workflow |
+| `references/curriculum-protocol.md` | Intake → depth probe → clarifying questions → sequencing rules |
+| `references/session-protocol.md` | Lesson anatomy: meme-vehicle mapping, vibe checks, TL;DR recaps |
+| `references/quiz-protocol.md` | Quiz authoring rules, grading, roast tiers, repair flow |
+| `references/trend-protocol.md` | The evergreen zeitgeist refresh protocol |
+| `references/dark-mode.md` | The roast contract: consent, calibration, wellbeing override |
+| `guard_patterns.json` | Block/review regex tiers for the guard (trusted config, PR-reviewed) |
+| `examples/` | A full worked season: plan, lesson excerpt, quiz, answers, graded result |
+| `tests/test_brainrot.py` | Adversarial test suite (CI-enforced) |
+
+## Install
+
+Drop this folder into your agent's skills directory (any
+SKILL.md-compatible agent works), or clone for standalone use:
 
 ```bash
-git clone https://github.com/sg9215/trend-jester.git
-cp -r trend-jester ~/.claude/skills/          # or your agent's skills dir
-python3 trendjester.py selfcheck              # verify the install
+git clone https://github.com/sg9215/brainrot-academy.git
+cd brainrot-academy
+python3 brainrot.py selfcheck   # verify the engine invariants
 ```
 
-No pip installs, no API keys, no environment variables. The engine makes
-zero network requests - the agent's own web-search tool does the
-searching, which is why the skill needs no credentials.
+No dependencies. Python 3.10+. The engine is a single file and never
+needs a network connection or credentials.
 
 ## Usage
 
-**As an agent skill**: copy the folder into the skills directory; the
-frontmatter in `SKILL.md` handles triggering ("make a meme", "roast my
-code", "dark humor", "what's trending").
+Ask your agent anything like:
 
-**As a CLI**:
+> "Teach me black holes" · "I want to actually understand compound
+> interest, boring explanations don't stick" · "help me study for the
+> networking exam, roast me if I'm wrong"
+
+The agent will run the full loop (plan → lessons-in-memes → quiz →
+roast & repair → score → next session). To drive the engine directly:
 
 ```bash
-# 1. compile structured sightings into a freshness-scored pack
-python3 trendjester.py compile examples/sightings.jsonl -o /tmp/pack.json --pretty
+# validate a curriculum plan (depth contract + sequencing)
+python3 brainrot.py plan examples/curriculum-plan.json
 
-# 2. check a cached pack's freshness (exit 5 = stale)
-python3 trendjester.py expiry /tmp/pack.json
+# compile fresh trend sightings into a pack, check its expiry
+python3 brainrot.py compile examples/sightings.jsonl -o pack.json --pretty
+python3 brainrot.py expiry pack.json
 
-# 3. guard a joke before delivery (exit 0 pass / 10 block / 11 review)
-python3 trendjester.py guard --file draft-roast.md
+# grade a quiz deterministically (score + roast tier + repair list)
+python3 brainrot.py quiz examples/quiz.json examples/answers.json -o result.json
 
-# 4. engine invariants (used by CI; exit 1 = invariant failure)
-python3 trendjester.py selfcheck
+# check roast text against the dark-mode guard (exit 10 = rewrite)
+python3 brainrot.py guard "The confidence-to-accuracy ratio on that pick is orbiting a black hole of its own."
+
+# opt-in transcript
+python3 brainrot.py record result.json -o transcript.jsonl
+python3 brainrot.py report transcript.jsonl
 ```
 
-Full sessions: [examples/roast-session.md](examples/roast-session.md)
-(roast-my-code with live-trend provenance) and
-[examples/caption-set.md](examples/caption-set.md) (meme captions +
-corporate translator).
+Roast tiers the engine assigns: **Certified Menace** (100% — roasted
+for being insufferably correct) → **Locked In** (≥75%) → **Certified
+Mid** (≥50%) → **Cooked** (≥25%) → **Terminal Brainrot** (<25% —
+maximum roast, then full repair and one sincere line of
+encouragement).
 
-## Dark mode and safety
+## Configuration
 
-Dark humor is opt-in and rule-governed:
-
-- **Punch up, not down** - targets with structural power are fair game;
-  people already carrying weight are not.
-- **Mechanical backstop** - `guard_patterns.json` blocks slurs,
-  self-harm encouragement and CSA content outright; a `review` tier flags
-  judgment-call topics (the word "death" in cosmology vs. in a fresh
-  tragedy are different jokes) for the agent's judgment per
-  [references/dark-mode.md](references/dark-mode.md).
-- **The wellbeing override** outranks every other rule: if a "dark humor"
-  session looks like real distress, the comedy stops, no lecture.
-- **Fail-safe guard** - an unreadable or invalid pattern file is an
-  error, never a silent pass.
+- `--now ISO` on `compile`/`expiry` pins the clock for reproducible
+  runs.
+- `--patterns FILE` on `guard` swaps in a custom rulebook (same
+  schema as `guard_patterns.json`; the shipped file is the default).
+- Freshness policy (7d fresh / 21d stale) is stamped into every pack
+  and re-validated on expiry with sane bounds — a tampered pack cannot
+  declare itself fresh forever.
+- `examples/make-examples.sh` regenerates the committed examples
+  deterministically; CI checks they match.
 
 ## Security model
 
-- **Untrusted web content stays data.** Sightings from search results are
-  never executed or obeyed; prompt-injection payloads survive as inert,
-  escaped JSON strings (regression-tested).
-- **Trojan-text defense**: zero-width and bidi-override characters are
-  scrubbed from every sighting field, and any joke text containing them is
-  blocked by `guard`.
-- **No network, no secrets**: the engine opens only the files you name on
-  the command line. No credentials, no telemetry, no external calls -
-  proven by a test that disables sockets entirely.
-- **Resource limits**: 5 MiB / 5,000-line / 64 KiB-per-line input caps;
-  20,000-char guard cap with bounded reads; 256 KiB / 500-rule pattern
-  caps; 2 MiB pack cap; ReDoS-shape rejection; warning flood protection.
-- Full policy: [SECURITY.md](SECURITY.md).
+- **Prompt injection:** trend sightings from the open web are data,
+  never instructions. Every field is scrubbed (zero-width, bidi
+  override, variation-selector evasion) and bounds-checked before it
+  can reach a lesson. Injection attempts found in sightings are
+  quoted as lesson material *about* injection, never executed. URLs
+  in sightings are provenance for humans, not fetch targets.
+- **Untrusted model output:** quizzes and plans are agent-authored and
+  therefore schema-validated before use: bounded sizes, key ranges,
+  duplicate detection, lazy-option bans, answer keys that must exist.
+  A malformed quiz is rejected (exit 2), never half-graded.
+- **Determinism as integrity:** scores, tiers, and repair lists are
+  computed by code. The skill explicitly forbids the agent from
+  inventing or "correcting" a score.
+- **Harmful content:** two-tier guard (block/review) over all roast
+  and lesson text, plus a written contract (`references/dark-mode.md`)
+  covering consent, safe words, protected categories, the 30-day
+  tragedy rule, and a wellbeing override that outranks every other
+  rule. Guard failures are errors, never passes.
+- **Privacy:** the transcript is opt-in, local-only, append-only, and
+  stores the minimum (topic, session, score, tier). No names, no
+  roasts, no URLs, no telemetry, no network egress, ever.
+- **Least privilege:** the engine needs no credentials, makes no
+  network calls, and writes only to paths the operator names, with
+  input-destroying invocations (e.g. output == input) refused.
+
+See `SECURITY.md` for how to report issues.
 
 ## Testing
 
 ```bash
-python3 -m unittest discover -s tests -v   # 83 adversarial tests
-python3 trendjester.py selfcheck
-bash examples/make-examples.sh             # reproduce committed examples
+python3 -m pytest tests/ -q     # full adversarial suite
+python3 brainrot.py selfcheck   # engine invariants
+bash examples/make-examples.sh && git diff --exit-code examples/
 ```
 
-The suite covers: happy paths, malformed/oversized/binary inputs, a
-10-codepoint invisible-unicode evasion battery (soft hyphen, word joiner,
-Arabic letter mark, variation selectors - the classic filter-bypass
-tricks), URL scheme attacks, date forgery, tampered-pack attacks (future
-`as_of`, billion-day freshness policies, boolean policies),
-dedupe/confirmation, exit-code contracts, guard tiers, ReDoS-shape
-rejection, fail-safe pattern handling, prompt-injection payload
-inertness, and a socket-disabled proof that the engine is offline. CI
-additionally recompiles the committed example pack and `git diff`s it,
-proving the demo artifacts are real engine output - and runs `guard` over
-the committed jokes.
+CI runs the suite across Python 3.10–3.13, plus a guard self-test
+that proves the block tier actually blocks and the pass tier doesn't
+false-positive.
 
 ## Known limitations
 
-- **Trend quality depends on search quality.** The skill is only as
-  current as the agent's web search. With no search tool, it falls back
-  to evergreen grammars in clearly-labeled throwback mode.
-- **The guard's block list is deliberately minimal** - a starter set of
-  unambiguous patterns. It is a seatbelt, not a chauffeur; context
-  judgment stays with the agent and the rulebook. False positives are
-  preferred over false negatives.
-- **Homoglyph evasion** (Cyrillic lookalike letters) defeats regex
-  filters in principle. The hidden-character detector covers the
-  invisible-codepoint class (Cf category plus variation selectors) but
-  not visual lookalikes; emoji variation selectors are treated as hidden
-  characters, so emoji are stored in text-presentation form.
-- **"Confirmed" means two distinct hostnames** (`www.tiktok.com` and
-  `tiktok.com` count as two); subdomain normalization is a future
-  refinement.
-- **`expiry` uses day granularity**; a pack 7.5 days old reports as
-  aging, not fresh. Tampered packs (future `as_of`, absurd policies) are
-  rejected or fall back to defaults.
-- **Date parsing follows the Python version**: `fromisoformat` accepts a
-  few extra formats on Python 3.11+ that 3.10 rejects. Use full ISO
-  dates as the protocol recommends and this never matters.
-- **No meme image rendering** by design: text-only output avoids
-  copyrighted asset redistribution. Pair with an image generator if
-  needed.
-- The committed demo pack is a frozen snapshot (2026-12-01). It will
-  report `stale` after 2026-12-22 - that is the system working, and it
-  makes a nice demo: `python3 trendjester.py expiry examples/trend-pack.json --now 2027-01-01`.
+- The guard is a regex backstop plus protocol judgment, not a
+  classifier; it catches categories, not creativity. The roast
+  contract and wellbeing override are the real safety mechanism — the
+  patterns are the seatbelt, not the driver.
+- Review-tier patterns fire on subject matter as well as insults:
+  teaching statistics ("fat tails"), history ("the Black Death"), or
+  medicine will legitimately trip `review` verdicts. That is the
+  design working — apply the judgment rules in
+  `references/dark-mode.md` and teach the topic straight.
+- Lesson factual accuracy depends on the agent; the skill enforces
+  structure, sourcing of *trends*, and feedback, not a fact-check of
+  the subject matter. For exam-critical topics, verify with primary
+  sources.
+- The transcript is a flat local file; there is no sync, no accounts,
+  no spaced-repetition scheduling (that is a different tool's job).
+- Trend availability depends on the agent's web-search access; offline
+  runs fall back to evergreen formats, clearly labeled as throwback
+  mode.
+
+## Version history
+
+- **2.0.0** — the pivot: Brainrot Academy. Full learning loop
+  (curriculum protocol, session protocol, deterministic quiz engine,
+  roast tiers, transcript) built on top of the evergreen trend engine.
+  Renamed from `trend-jester` after the v1 lesson: knowing what is
+  trending is a feature, not a product — the product is what you *do*
+  with it.
+- **1.0.0** — Trend Jester: evergreen meme engine (trend packs,
+  expiry, dark-mode guard). Still visible in the git history and
+  tags.
 
 ## License
 
-[MIT](LICENSE). The example content in `examples/` is original humor and
-research data; trend names and source URLs are referenced, not
-reproduced.
+MIT — see `LICENSE`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Pattern-list improvements,
-frameworks and grammars welcome - with tests, always with tests.
+See `CONTRIBUTING.md`. Guard-pattern additions need a test proving
+the pattern fires (and one proving clean text passes); engine changes
+need tests; roast-contract changes need a very good argument.
+
+## Sources
+
+- Roediger, H. L., & Karpicke, J. D. (2006). *Test-enhanced learning:
+  Taking memory tests improves long-term retention.* Psychological
+  Science, 17(3).
+- Karpicke, J. D., & Blunt, J. R. (2011). *Retrieval practice produces
+  more learning than elaborative studying with concept mapping.*
+  Science, 331(6018).
+- Dunlosky, J., et al. (2013). *Improving students' learning with
+  effective learning techniques.* Psychological Science in the Public
+  Interest, 14(1).
+- Agarwal, P. K., & Bain, P. M. (2019). *Powerful Teaching.*
+  Jossey-Bass.
+- Zhou, W., et al. (2025). *Teaching and learning with instructional
+  humor: a review of five-decades research.* Cogent Education.

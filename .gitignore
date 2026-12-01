@@ -1,15 +1,18 @@
-# engine artifacts
 __pycache__/
 *.py[cod]
-.trendjester-*
+.pytest_cache/
+.venv/
+venv/
 
-# scratch trend packs (regenerate from sightings)
-/pack.json
-/trend-pack-local.json
+# working files produced at run time - anchored to the repo root so
+# the committed example fixtures under examples/ are never excluded
+/sightings.jsonl
 /trend-pack.json
+/plan.json
+/quiz.json
+/answers.json
+/result.json
+/transcript.jsonl
 
-# editors
-.idea/
-.vscode/
-*.swp
-.DS_Store
+# engine temp files (atomic writes)
+.brainrot-*
