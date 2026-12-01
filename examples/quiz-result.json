@@ -1,0 +1,81 @@
+{
+  "schema": "brainrot-academy/quiz-result@1",
+  "quiz_id": "blackholes-lockin-s1-001",
+  "topic": "Black holes",
+  "session": {
+    "index": 1,
+    "of": 6,
+    "title": "The point of no return"
+  },
+  "graded_at": "2026-12-02T12:00:00+00:00",
+  "total": 6,
+  "correct": 4,
+  "skipped": 1,
+  "invalid": 0,
+  "score_pct": 66.7,
+  "tier": "mid",
+  "tier_label": "Certified Mid",
+  "per_question": [
+    {
+      "id": "q1",
+      "prompt": "The event horizon is best described as...",
+      "picked": "B",
+      "verdict": "correct"
+    },
+    {
+      "id": "q2",
+      "prompt": "Why can't a powerful enough rocket escape from inside the event horizon?",
+      "picked": "C",
+      "verdict": "correct"
+    },
+    {
+      "id": "q3",
+      "prompt": "A star that has already crossed its event horizon emits a final flash of light. What happens to that light?",
+      "picked": "A",
+      "verdict": "wrong",
+      "correct_answer": "D",
+      "why": "Inside the horizon, spacetime is so curved that 'outward' simply stops existing as a direction - light emitted inward-pointing or 'outward-pointing' both end up deeper in. We see black holes' surroundings (accretion disks, jets), never light from inside the horizon itself."
+    },
+    {
+      "id": "q4",
+      "prompt": "Which statement about the event horizon's thickness is correct?",
+      "picked": "B",
+      "verdict": "correct"
+    },
+    {
+      "id": "q5",
+      "prompt": "For a larger (more massive) black hole, the event horizon...",
+      "picked": "A",
+      "verdict": "correct"
+    },
+    {
+      "id": "q6",
+      "prompt": "Your friend says 'a black hole sucks everything in like a vacuum cleaner.' What's the accurate correction?",
+      "picked": null,
+      "verdict": "skipped",
+      "correct_answer": "B",
+      "why": "Swap the Sun for a same-mass black hole and Earth's orbit does not change by a meter. Gravity at a distance depends only on mass, and nothing 'sucks'. The vacuum-cleaner picture comes from accretion disks - infalling gas that was already spiraling close, losing energy to friction - not from the hole reaching out."
+    }
+  ],
+  "roast_brief": {
+    "target": "answers",
+    "guidance": "Heavy roast on the WRONG ANSWERS ONLY - target the answer and the choice, never identity, appearance, income or ability. Every miss gets: roast, correct answer, the 'why'.",
+    "review": [
+      {
+        "id": "q3",
+        "prompt": "A star that has already crossed its event horizon emits a final flash of light. What happens to that light?",
+        "correct_answer": "D"
+      },
+      {
+        "id": "q6",
+        "prompt": "Your friend says 'a black hole sucks everything in like a vacuum cleaner.' What's the accurate correction?",
+        "correct_answer": "B"
+      }
+    ],
+    "rules": [
+      "Roast the ANSWER and the choice, never identity, appearance, income, family or ability.",
+      "Run every roast through `brainrot.py guard` before the learner sees it (block/exit 10 means rewrite).",
+      "Honor the wellbeing override in references/dark-mode.md above every other rule."
+    ]
+  }
+}
