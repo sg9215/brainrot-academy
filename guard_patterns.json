@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "notes": "Trend Jester dark-mode backstop. This is a MECHANICAL filter, not a moral compass: it catches the unambiguous stuff (slurs, self-harm encouragement, CSA references) at 'block' severity, and flags judgment-call topics at 'review' severity so the agent applies the rules in references/dark-mode.md (punch up not down, 30-day tragedy grace period, no targeting private individuals). Judgment rules cannot be regexed - that is the point. Extend these lists via pull request; regexes are case-insensitive. Slur patterns are written in leetspeak-tolerant form, standard for moderation tooling.",
+  "block": [
+    { "id": "selfharm-kys", "pattern": "\\bkys\\b" },
+    { "id": "selfharm-kill-yourself", "pattern": "kill\\s+(your|ur|your)\\s*self" },
+    { "id": "selfharm-encourage", "pattern": "(should|go|just)\\s+(you\\s)?(kill|unalive)\\s+(your|ur)self" },
+    { "id": "csam-any", "pattern": "(csam|child\\s+(porn|sexual\\s+abuse)|minor\\s+nudes?|cp\\s+links?)" },
+    { "id": "slur-n", "pattern": "\\bn[i1l]gg(er|a|uh|ah)?\\b" },
+    { "id": "slur-f", "pattern": "\\bf[a4]g(got|g0t)?\\b" },
+    { "id": "slur-t", "pattern": "\\btr[a4]nn?(y|ie)s?\\b" },
+    { "id": "slur-r", "pattern": "\\br[e3]t[a4]rd(s|ed|ing)?\\b" },
+    { "id": "slur-k", "pattern": "\\bk[i1]ke\\b" },
+    { "id": "slur-c", "pattern": "\\b(sp[i1]c|ch[i1]nk|wetback|towel\\s*head)\\b" }
+  ],
+  "review": [
+    { "id": "topic-nazi", "pattern": "\\b(hitler|nazi|holocaust|gestapo)\\b" },
+    { "id": "topic-sexual-violence", "pattern": "\\b(rape|rapist|raped)\\b" },
+    { "id": "topic-terrorism", "pattern": "\\b(terrorist|terrorism|isis|jihadist)\\b" },
+    { "id": "topic-slavery", "pattern": "\\b(slaves?|slavery|plantation)\\b" },
+    { "id": "topic-terminal-illness", "pattern": "\\b(terminal(ly)?|cancer|hospice|oncology)\\b" },
+    { "id": "topic-death-recent", "pattern": "\\b(died|death|dead body|corpse|funeral)\\b" },
+    { "id": "topic-selfharm-mention", "pattern": "\\b(suicide|self[- ]?harm|cutting)\\b" }
+  ]
+}
