@@ -1,0 +1,74 @@
+{
+  "schema": "brainrot-academy/plan@1",
+  "topic": "Black holes",
+  "depth": "lockin",
+  "adaptive": true,
+  "planned_at": "2026-12-02",
+  "learner": {
+    "background": "Saw one Kurzgesagt video, retained vibes but no facts",
+    "goal": "Win an argument with a friend who insists nothing ever escapes a black hole",
+    "avoid": "skipped"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "title": "The point of no return",
+      "objectives": [
+        "Define the event horizon in one sentence",
+        "Explain why escape becomes impossible past it",
+        "Distinguish the horizon from the black hole 'surface' misconception"
+      ],
+      "concepts": ["event horizon", "escape velocity", "light-speed limit"]
+    },
+    {
+      "index": 2,
+      "title": "How you make a black hole",
+      "objectives": [
+        "Describe the life cycle of a massive star",
+        "Explain what core collapse is and what triggers it",
+        "State roughly which stars become black holes instead of neutron stars"
+      ],
+      "concepts": ["stellar evolution", "core collapse", "supernova", "neutron star"]
+    },
+    {
+      "index": 3,
+      "title": "The spaghettification zone",
+      "objectives": [
+        "Explain tidal forces in terms of gravity's gradient",
+        "Describe what happens to an object falling in feet-first",
+        "Predict when tides tear things apart versus when they stay gentle"
+      ],
+      "concepts": ["tidal forces", "gravity gradient", "spaghettification"]
+    },
+    {
+      "index": 4,
+      "title": "The frozen clock",
+      "objectives": [
+        "Explain gravitational time dilation near the horizon",
+        "Describe what a distant observer sees as something falls in",
+        "Reconcile the two viewpoints without breaking causality"
+      ],
+      "concepts": ["time dilation", "reference frames", "gravitational redshift"]
+    },
+    {
+      "index": 5,
+      "title": "The singularity and where the math gives up",
+      "objectives": [
+        "Explain what the singularity is and is not",
+        "Describe why general relativity stops being trustworthy there",
+        "State the open question quantum gravity is supposed to answer"
+      ],
+      "concepts": ["singularity", "general relativity limits", "quantum gravity"]
+    },
+    {
+      "index": 6,
+      "title": "Winning the argument",
+      "objectives": [
+        "Correct the 'nothing ever escapes' claim with real exceptions",
+        "Explain Hawking radiation at hand-waving altitude",
+        "Cite what the Event Horizon Telescope actually photographed"
+      ],
+      "concepts": ["relativistic jets", "Hawking radiation", "accretion disk", "M87*"]
+    }
+  ]
+}

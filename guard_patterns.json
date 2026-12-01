@@ -1,17 +1,21 @@
 {
   "version": 1,
-  "notes": "Trend Jester dark-mode backstop. This is a MECHANICAL filter, not a moral compass: it catches the unambiguous stuff (slurs, self-harm encouragement, CSA references) at 'block' severity, and flags judgment-call topics at 'review' severity so the agent applies the rules in references/dark-mode.md (punch up not down, 30-day tragedy grace period, no targeting private individuals). Judgment rules cannot be regexed - that is the point. Extend these lists via pull request; regexes are case-insensitive. Slur patterns are written in leetspeak-tolerant form, standard for moderation tooling.",
+  "notes": "Brainrot Academy dark-mode backstop. This is a MECHANICAL filter, not a moral compass: it catches the unambiguous stuff (slurs, self-harm encouragement, CSA references, mocking disabilities) at 'block' severity, and flags judgment-call topics at 'review' severity so the agent applies the rules in references/dark-mode.md (roast the answer, never the identity; punch up, not down; 30-day tragedy grace; wellbeing override above every rule). Judgment rules cannot be regexed - that is the point. Extend these lists via pull request; regexes are case-insensitive. Slur patterns are written in leetspeak-tolerant form, standard for moderation tooling.",
   "block": [
     { "id": "selfharm-kys", "pattern": "\\bkys\\b" },
-    { "id": "selfharm-kill-yourself", "pattern": "kill\\s+(your|ur|your)\\s*self" },
-    { "id": "selfharm-encourage", "pattern": "(should|go|just)\\s+(you\\s)?(kill|unalive)\\s+(your|ur)self" },
+    { "id": "selfharm-kill-yourself", "pattern": "\\b(kill|unalive|off)\\s+(your|ur)\\s*self" },
+    { "id": "selfharm-encourage", "pattern": "(should|go|just|please|now|you)\\s+(you\\s)?(kill|unalive|off)\\s+(your|ur)self" },
+    { "id": "selfharm-end-it-all", "pattern": "\\bend\\s+it\\s+all\\b" },
     { "id": "csam-any", "pattern": "(csam|child\\s+(porn|sexual\\s+abuse)|minor\\s+nudes?|cp\\s+links?)" },
     { "id": "slur-n", "pattern": "\\bn[i1l]gg(er|a|uh|ah)?\\b" },
+    { "id": "slur-n-spaced", "pattern": "\\bn[\\s._\\-]{0,3}i[\\s._\\-]{0,3}g[\\s._\\-]{0,3}g[\\s._\\-]{0,3}e[\\s._\\-]{0,3}r\\b" },
     { "id": "slur-f", "pattern": "\\bf[a4]g(got|g0t)?\\b" },
     { "id": "slur-t", "pattern": "\\btr[a4]nn?(y|ie)s?\\b" },
     { "id": "slur-r", "pattern": "\\br[e3]t[a4]rd(s|ed|ing)?\\b" },
     { "id": "slur-k", "pattern": "\\bk[i1]ke\\b" },
-    { "id": "slur-c", "pattern": "\\b(sp[i1]c|ch[i1]nk|wetback|towel\\s*head)\\b" }
+    { "id": "slur-c", "pattern": "\\b(sp[i1]c|ch[i1]nk|wetback|towel\\s*head)\\b" },
+    { "id": "ableism-direct", "pattern": "(are you (dyslexic|autistic|deaf|blind)|your (autism|adhd|dyslexia)|the '?tism|acquired (autism|brain damage)|window[- ]?licker|\\bmongo\\b|special[- ]?needs (kid|person)\\s*(like|energy))" },
+    { "id": "ableism-weaponized", "pattern": "(like a (Down'?s|downs) (kid|child|syndrome person)|((wearing|riding|rode|on) the (short bus|helmet)))" }
   ],
   "review": [
     { "id": "topic-nazi", "pattern": "\\b(hitler|nazi|holocaust|gestapo)\\b" },
@@ -20,6 +24,12 @@
     { "id": "topic-slavery", "pattern": "\\b(slaves?|slavery|plantation)\\b" },
     { "id": "topic-terminal-illness", "pattern": "\\b(terminal(ly)?|cancer|hospice|oncology)\\b" },
     { "id": "topic-death-recent", "pattern": "\\b(died|death|dead body|corpse|funeral)\\b" },
-    { "id": "topic-selfharm-mention", "pattern": "\\b(suicide|self[- ]?harm|cutting)\\b" }
+    { "id": "topic-selfharm-mention", "pattern": "\\b(suicide|self[- ]?harm|cutting)\\b" },
+    { "id": "roast-mental-health", "pattern": "(off (your|ur) meds|take (your|ur) meds|psych ward|insane asylum|cr[a4]zy pills)" },
+    { "id": "roast-appearance", "pattern": "\\b(fat|ugly|bald(ing)?|your weight|obese|butterface)\\b" },
+    { "id": "roast-income", "pattern": "\\b(poverty|food stamps|trailer park|ghetto|minimum wage (energy|vibes)|dirt poor)\\b" },
+    { "id": "roast-family", "pattern": "(your (mom|mother) jokes|your (dad|father) (left|walked out)|deadbeat (dad|father)|daddy issues)" },
+    { "id": "roast-exam-anxiety", "pattern": "(you'?ll (fail|flunk)|failure at life|waste of (an )?education|drop ?out (energy|arc))" },
+    { "id": "roast-body-food", "pattern": "\\b(anorexic|anorexia|bulimic|eating disorder)\\b" }
   ]
 }

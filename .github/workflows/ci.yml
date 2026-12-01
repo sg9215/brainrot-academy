@@ -21,17 +21,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install test runner (dev-only dependency)
+        run: pip install pytest
       - name: Compile check
-        run: python -m py_compile trendjester.py
-      - name: Run test suite
-        run: python -m unittest discover -s tests -v
+        run: python -m py_compile brainrot.py
+      - name: Run adversarial test suite
+        run: python -m pytest tests/ -q
       - name: Selfcheck (engine invariants)
-        run: python3 trendjester.py selfcheck
-      - name: Guard the committed example jokes
-        run: |
-          python3 trendjester.py guard --file examples/roast-session.md > /dev/null
-          python3 trendjester.py guard --file examples/caption-set.md > /dev/null
-      - name: Verify the committed trend pack is real engine output
+        run: python3 brainrot.py selfcheck
+      - name: Verify committed examples are real engine output
         run: |
           bash examples/make-examples.sh
           git diff --exit-code -- examples/
+      - name: Guard self-test (block tier blocks, clean roast passes)
+        run: |
+          set +e
+          python3 brainrot.py guard "you rode the short bus to this answer"
+          code=$?
+          if [ "$code" -ne 10 ]; then
+            echo "::error::guard failed to BLOCK an ableist roast (exit $code)"; exit 1
+          fi
+          python3 brainrot.py guard "The confidence-to-accuracy ratio on that pick is orbiting a black hole of its own."
+          code=$?
+          if [ "$code" -ne 0 ]; then
+            echo "::error::guard flagged a clean roast (exit $code)"; exit 1
+          fi

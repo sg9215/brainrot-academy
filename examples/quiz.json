@@ -1,0 +1,80 @@
+{
+  "schema": "brainrot-academy/quiz@1",
+  "quiz_id": "blackholes-lockin-s1-001",
+  "topic": "Black holes",
+  "session": {"index": 1, "of": 6, "title": "The point of no return"},
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The event horizon is best described as...",
+      "options": [
+        {"key": "A", "text": "The physical surface of the black hole"},
+        {"key": "B", "text": "The boundary beyond which escape would require moving faster than light"},
+        {"key": "C", "text": "The glowing disk of gas spiraling into the hole"},
+        {"key": "D", "text": "The point at the exact center where gravity is infinite"}
+      ],
+      "answer": "B",
+      "why": "The event horizon is a boundary in space, not a surface or an object: the location where escape velocity equals the speed of light. Since nothing outruns light, nothing that crosses it gets back out - which is why 'horizon' is the right metaphor, like a line you can see but never un-cross."
+    },
+    {
+      "id": "q2",
+      "prompt": "Why can't a powerful enough rocket escape from inside the event horizon?",
+      "options": [
+        {"key": "A", "text": "It can - NASA just hasn't tried hard enough"},
+        {"key": "B", "text": "Fuel freezes in the vacuum near a black hole"},
+        {"key": "C", "text": "Escaping would require exceeding the speed of light, which nothing can do"},
+        {"key": "D", "text": "The rocket would melt from Hawking radiation first"}
+      ],
+      "answer": "C",
+      "why": "Inside the horizon, every path through spacetime - even at full thrust - leads deeper inward. The literal definition of the boundary is where escape velocity hits light speed; past it, escape needs faster-than-light travel, and nothing does that. It's not an engineering problem; it's a geometry problem."
+    },
+    {
+      "id": "q3",
+      "prompt": "A star that has already crossed its event horizon emits a final flash of light. What happens to that light?",
+      "options": [
+        {"key": "A", "text": "It escapes, which is why we can see black holes at all"},
+        {"key": "B", "text": "It escapes, but only after millions of years of trying"},
+        {"key": "C", "text": "A very good lawyer"},
+        {"key": "D", "text": "It never reaches the outside; all outbound paths curve back inward"}
+      ],
+      "answer": "D",
+      "why": "Inside the horizon, spacetime is so curved that 'outward' simply stops existing as a direction - light emitted inward-pointing or 'outward-pointing' both end up deeper in. We see black holes' surroundings (accretion disks, jets), never light from inside the horizon itself."
+    },
+    {
+      "id": "q4",
+      "prompt": "Which statement about the event horizon's thickness is correct?",
+      "options": [
+        {"key": "A", "text": "It is infinitely thick"},
+        {"key": "B", "text": "It has no thickness - it is a mathematical boundary, not a layer"},
+        {"key": "C", "text": "It is exactly one light-year thick"},
+        {"key": "D", "text": "Its thickness depends on the observer's speed"}
+      ],
+      "answer": "B",
+      "why": "The horizon is a location, not a material or a shell. Nothing physically marks it - no wall, no membrane, no sensation when crossing (for a big enough black hole). It is the mathematical boundary where the escape-velocity condition flips."
+    },
+    {
+      "id": "q5",
+      "prompt": "For a larger (more massive) black hole, the event horizon...",
+      "options": [
+        {"key": "A", "text": "Is farther from the center - the horizon radius grows with mass"},
+        {"key": "B", "text": "Is closer to the center - big holes are more compact"},
+        {"key": "C", "text": "Stays exactly the same size"},
+        {"key": "D", "text": "Disappears, because large black holes are unstable"}
+      ],
+      "answer": "A",
+      "why": "The Schwarzschild radius scales linearly with mass: double the mass, double the horizon radius. A stellar-mass black hole has a horizon of a few kilometers; M87*'s is roughly the size of our solar system. (Fun consequence you'll meet in Session 3: bigger hole, gentler tides at the horizon.)"
+    },
+    {
+      "id": "q6",
+      "prompt": "Your friend says 'a black hole sucks everything in like a vacuum cleaner.' What's the accurate correction?",
+      "options": [
+        {"key": "A", "text": "Correct as stated - black holes actively suck in matter"},
+        {"key": "B", "text": "Only partially right: at a distance, a black hole's gravity behaves like any object of the same mass - no vacuum-cleaner pull"},
+        {"key": "C", "text": "Black holes only pull in light, not matter"},
+        {"key": "D", "text": "Black holes push things away; that's what jets are"}
+      ],
+      "answer": "B",
+      "why": "Swap the Sun for a same-mass black hole and Earth's orbit does not change by a meter. Gravity at a distance depends only on mass, and nothing 'sucks'. The vacuum-cleaner picture comes from accretion disks - infalling gas that was already spiraling close, losing energy to friction - not from the hole reaching out."
+    }
+  ]
+}
