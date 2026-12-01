@@ -1,0 +1,15 @@
+# engine artifacts
+__pycache__/
+*.py[cod]
+.trendjester-*
+
+# scratch trend packs (regenerate from sightings)
+/pack.json
+/trend-pack-local.json
+/trend-pack.json
+
+# editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
